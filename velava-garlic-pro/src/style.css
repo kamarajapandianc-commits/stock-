@@ -1,0 +1,959 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #07111f;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.navbar {
+  background: rgba(15, 23, 42, 0.95);
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo span {
+  font-size: 42px;
+}
+
+.logo h2,
+.logo p {
+  margin: 0;
+}
+
+.logo p {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.navLinks {
+  display: flex;
+  gap: 18px;
+}
+
+.navLinks a {
+  color: #86efac;
+  font-weight: bold;
+}
+
+.hero {
+  min-height: 560px;
+  padding: 70px 7%;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 35px;
+  align-items: center;
+  background:
+    radial-gradient(circle at top left, rgba(34, 197, 94, 0.25), transparent 35%),
+    linear-gradient(135deg, #07111f, #0f172a, #052e16);
+}
+
+.label {
+  color: #86efac;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.05;
+  margin: 10px 0;
+}
+
+.hero p {
+  font-size: 20px;
+  color: #d1d5db;
+}
+
+.heroBtns {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.heroBtns a,
+.productCard button,
+.placeBtn {
+  background: #22c55e;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 14px;
+  font-weight: bold;
+  border: none;
+}
+
+.heroBtns .outline {
+  background: transparent;
+  border: 1px solid #86efac;
+}
+
+.heroCard {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 35px;
+  border-radius: 30px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.bigGarlic {
+  font-size: 130px;
+}
+
+.heroCard h2 {
+  color: #86efac;
+  font-size: 42px;
+}
+
+.offer {
+  margin: 35px 7%;
+  padding: 25px;
+  background: linear-gradient(135deg, #14532d, #064e3b);
+  border-radius: 24px;
+  text-align: center;
+}
+
+.products {
+  padding: 55px 7%;
+}
+
+.sectionTitle {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sectionTitle p {
+  color: #86efac;
+  font-weight: bold;
+}
+
+.sectionTitle h2 {
+  font-size: 38px;
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.productCard {
+  background: #1e293b;
+  padding: 22px;
+  border-radius: 22px;
+  text-align: center;
+  border: 2px solid #263244;
+}
+
+.productCard:hover {
+  border-color: #22c55e;
+}
+
+.garlicImage {
+  font-size: 82px;
+  background: linear-gradient(135deg, #fff7ed, #bbf7d0);
+  padding: 18px;
+  border-radius: 18px;
+}
+
+.productCard span {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #064e3b;
+  color: #86efac;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.productCard h2 {
+  color: #86efac;
+}
+
+.productCard small {
+  color: #cbd5e1;
+  display: block;
+  min-height: 42px;
+}
+
+.orderArea {
+  padding: 55px 7%;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 25px;
+}
+
+.cartBox,
+.orderForm {
+  background: #111827;
+  padding: 25px;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.empty {
+  color: #9ca3af;
+}
+
+.cartItem {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 12px;
+  align-items: center;
+  background: #1e293b;
+  padding: 14px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty button {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: none;
+  background: #22c55e;
+  color: white;
+}
+
+.remove {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.total {
+  background: #052e16;
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 22px;
+}
+
+.total b {
+  color: #86efac;
+}
+
+.orderForm {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.orderForm input,
+.orderForm textarea,
+.orderForm select {
+  padding: 15px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+}
+
+.orderForm textarea {
+  min-height: 100px;
+}
+
+.qrBox {
+  background: #064e3b;
+  padding: 15px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.qrBox img {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  background: white;
+  padding: 10px;
+  border-radius: 16px;
+}
+
+.why {
+  padding: 50px 7%;
+  text-align: center;
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.whyGrid div {
+  background: #1e293b;
+  padding: 22px;
+  border-radius: 18px;
+}
+
+footer {
+  padding: 40px 7%;
+  background: #020617;
+  text-align: center;
+}
+
+footer a {
+  color: #86efac;
+  font-weight: bold;
+}
+
+@media (max-width: 1000px) {
+  .hero,
+  .orderArea {
+    grid-template-columns: 1fr;
+  }
+
+  .productGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .whyGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cartItem {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .navLinks {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .productGrid,
+  .whyGrid {
+    grid-template-columns: 1fr;
+  }
+}
+.successPage,
+.loginPage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #07111f;
+  padding: 20px;
+}
+
+.successBox,
+.loginBox {
+  width: min(460px, 100%);
+  background: #111827;
+  padding: 35px;
+  border-radius: 25px;
+  text-align: center;
+}
+
+.successIcon {
+  font-size: 80px;
+}
+
+.successBox h2 {
+  color: #86efac;
+}
+
+.successBtns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.successBtns a,
+.loginBox button,
+.adminTop button,
+.adminActions button {
+  background: #22c55e;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: none;
+  font-weight: bold;
+}
+
+.loginBox {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.loginBox input {
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+}
+
+.adminPage {
+  min-height: 100vh;
+  background: #07111f;
+  padding: 30px 7%;
+}
+
+.adminTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.adminStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.adminStats div {
+  background: #14532d;
+  padding: 22px;
+  border-radius: 18px;
+}
+
+.adminStats p {
+  margin: 0;
+  color: #bbf7d0;
+}
+
+.adminStats h2 {
+  font-size: 32px;
+}
+
+.adminOrders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+.adminOrderCard {
+  background: #111827;
+  padding: 22px;
+  border-radius: 20px;
+}
+
+.adminOrderTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.adminOrderTop span {
+  background: #064e3b;
+  color: #86efac;
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+
+.adminOrderCard a {
+  color: #38bdf8;
+}
+
+.adminActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.trackPage {
+  min-height: 100vh;
+  background: #07111f;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.trackBox {
+  width: min(850px, 100%);
+  background: #111827;
+  padding: 30px;
+  border-radius: 24px;
+}
+
+.trackBox h1,
+.trackBox p {
+  text-align: center;
+}
+
+.trackForm {
+  display: flex;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.trackForm input,
+.adminFilterBar input,
+.adminFilterBar select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+}
+
+.trackForm button {
+  background: #22c55e;
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.trackResults {
+  display: grid;
+  gap: 15px;
+}
+
+.trackCard {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 18px;
+}
+
+.trackCard h2 {
+  color: #86efac;
+}
+
+.adminFilterBar {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 14px;
+  margin: 25px 0;
+}
+
+@media (max-width: 700px) {
+  .trackForm,
+  .adminFilterBar {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+}
+.statusLine {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.statusLine span {
+  background: #334155;
+  color: white;
+  padding: 9px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.statusLine .activeStep {
+  background: #22c55e;
+  font-weight: bold;
+}
+button:disabled {
+  background: #64748b !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.gallerySection,
+.reviewsSection,
+.mapSection {
+  padding: 55px 7%;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.galleryGrid div {
+  background: linear-gradient(135deg, #1e293b, #064e3b);
+  min-height: 180px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 70px;
+  padding: 20px;
+}
+
+.galleryGrid p {
+  font-size: 18px;
+  margin: 0;
+  color: #e5e7eb;
+}
+
+.reviewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.reviewCard {
+  background: #111827;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.reviewCard h3 {
+  color: #facc15;
+}
+
+.reviewCard p {
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+.reviewCard b {
+  color: #86efac;
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.contactCard {
+  background: #111827;
+  padding: 28px;
+  border-radius: 24px;
+}
+
+.contactCard p {
+  color: #d1d5db;
+  font-size: 18px;
+}
+
+.contactBtns {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.contactBtns a {
+  background: #22c55e;
+  color: white;
+  padding: 13px 18px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.mapFrame {
+  width: 100%;
+  min-height: 340px;
+  border: none;
+  border-radius: 24px;
+}
+
+.whatsappFloat {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #22c55e;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  box-shadow: 0 10px 25px rgba(34,197,94,0.4);
+  z-index: 99;
+}
+
+@media (max-width: 900px) {
+  .galleryGrid,
+  .reviewGrid,
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Admin Tabs styles */
+.adminTabs {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 12px;
+}
+
+.adminTabs button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #cbd5e1;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.adminTabs button:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+}
+
+.adminTabs button.activeTabBtn {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: white;
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+}
+
+/* Products Management Styles */
+.productsActionsBar {
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btnInitialize {
+  background: linear-gradient(135deg, #0f766e, #0d9488);
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 15px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btnInitialize:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.4);
+}
+
+.productsGridContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.addProductCard {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  padding: 24px;
+  border-radius: 22px;
+  border: 2px dashed #22c55e;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.addProductCard h3 {
+  margin-top: 0;
+  color: #86efac;
+  text-align: center;
+}
+
+.addProductCard input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0b1329;
+  color: white;
+}
+
+.addProductCard button {
+  background: #22c55e;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+.adminProductCard {
+  background: #111827;
+  padding: 24px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  position: relative;
+  transition: border-color 0.3s ease;
+}
+
+.adminProductCard:hover {
+  border-color: #22c55e;
+}
+
+.adminProductCard .productIcon {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.adminProductCard h3 {
+  margin: 5px 0;
+  color: white;
+}
+
+.productEditForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+  text-align: left;
+}
+
+.productEditForm label {
+  font-size: 13px;
+  color: #9ca3af;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.productEditForm input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #0f172a;
+  color: white;
+}
+
+.editActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.editActions button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  border: none;
+}
+
+.btnSave {
+  background: #22c55e;
+  color: white;
+}
+
+.productActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.productActions button, .btnEdit {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: bold;
+  border: none;
+}
+
+.btnEdit {
+  background: #334155;
+  color: white;
+}
+
+.btnEdit:hover {
+  background: #475569;
+}
+
+/* Stylized Order Cards & Badges */
+.adminOrderCard.pending { border-left: 5px solid #eab308; }
+.adminOrderCard.accepted { border-left: 5px solid #3b82f6; }
+.adminOrderCard.packed { border-left: 5px solid #a855f7; }
+.adminOrderCard.delivered { border-left: 5px solid #22c55e; }
+.adminOrderCard.cancelled { border-left: 5px solid #ef4444; opacity: 0.8; }
+
+.statusBadge {
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.statusBadge.pending { background: #451a03; color: #facc15; }
+.statusBadge.accepted { background: #172554; color: #60a5fa; }
+.statusBadge.packed { background: #3b0764; color: #c084fc; }
+.statusBadge.delivered { background: #064e3b; color: #86efac; }
+.statusBadge.cancelled { background: #450a0a; color: #f87171; }
+
+.adminOrderItem {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+/* Button UI details */
+.logoutBtn {
+  background: #ef4444 !important;
+}
+
+.adminActions button {
+  font-size: 12px;
+  padding: 8px 12px;
+}
+
+.btnAccept { background: #3b82f6; color: white; }
+.btnPack { background: #a855f7; color: white; }
+.btnDeliver { background: #22c55e; color: white; }
+.btnPrint { background: #64748b; color: white; }
+.btnCancel { background: #ef4444; color: white; }
+
+.upiPayBtn {
+  display: inline-block;
+  background: #22c55e;
+  color: white !important;
+  font-weight: bold;
+  padding: 12px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+
+.upiPayBtn:hover {
+  background: #16a34a;
+  transform: translateY(-1px);
+}
